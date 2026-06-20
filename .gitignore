@@ -1,0 +1,48 @@
+# Data files (too large for git)
+data/raw/*.csv
+data/raw/*.zip
+data/raw/*.xls
+data/processed/*.csv
+
+# Model artifacts
+models/*.joblib
+models/*.csv
+
+# Reports (generated plots)
+reports/*.png
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Kaggle credentials (NEVER commit)
+.kaggle/
+kaggle.json
+access_token
+
+# Streamlit
+.streamlit/
+
+# Jupyter
+.ipynb_checkpoints/
+nul
