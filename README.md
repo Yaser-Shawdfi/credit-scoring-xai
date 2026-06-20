@@ -1,4 +1,4 @@
-# 🏦 Credit Scoring with Explainable AI (XAI)
+# Credit Scoring with Explainable AI (XAI)
 
 ## Project Overview
 
@@ -95,12 +95,12 @@ Then open `http://localhost:8501` in your browser.
 
 ## Streamlit Dashboard Pages
 
-1. **📊 Dashboard** — Key metrics, target distribution, model performance charts
-2. **🔮 Predict & Explain** — Enter applicant details → get prediction + SHAP waterfall + feature contributions
-3. **📈 Model Comparison** — Side-by-side ROC-AUC, F1, precision, recall comparison
-4. **🔍 Global Explanations** — SHAP feature importance across all predictions
-5. **⚖️ Fairness Audit** — Bias detection across gender and age groups
-6. **📋 Data Overview** — Explore the dataset, distributions, correlations
+1. ** Dashboard** — Key metrics, target distribution, model performance charts
+2. ** Predict & Explain** — Enter applicant details → get prediction + SHAP waterfall + feature contributions
+3. ** Model Comparison** — Side-by-side ROC-AUC, F1, precision, recall comparison
+4. ** Global Explanations** — SHAP feature importance across all predictions
+5. ** Fairness Audit** — Bias detection across gender and age groups
+6. ** Data Overview** — Explore the dataset, distributions, correlations
 
 ## Explainability
 
