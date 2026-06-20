@@ -92,8 +92,8 @@ def preprocess_with_target_encoding(df, save=True):
         joblib.dump(te, MODELS_DIR / "target_encoder.joblib")
         joblib.dump(feature_names, MODELS_DIR / "feature_names.joblib")
 
-    print(f"✅ Train: {X_train_np.shape}, Test: {X_test_np.shape}")
-    print(f"✅ All features numeric after target encoding ({len(feature_names)} features)")
+    print(f" Train: {X_train_np.shape}, Test: {X_test_np.shape}")
+    print(f" All features numeric after target encoding ({len(feature_names)} features)")
 
     return X_train_np, X_test_np, y_train, y_test, feature_names, te
 
@@ -319,7 +319,7 @@ def train_and_compare(X_train, X_test, y_train, y_test, feature_names, save=True
 
     if save:
         results_df.to_csv(MODELS_DIR / "model_comparison.csv", index=False)
-        print(f"\n✅ Best: {results_df.iloc[0]['model']} "
+        print(f"\n Best: {results_df.iloc[0]['model']} "
               f"(ROC-AUC: {results_df.iloc[0]['roc_auc']:.4f})")
 
     # Store ensemble model
@@ -405,6 +405,6 @@ if __name__ == "__main__":
 
     best = results.iloc[0]["roc_auc"]
     if best >= 0.85:
-        print(f"\n🎯 TARGET ACHIEVED: ROC-AUC = {best:.4f} >= 0.85 ✅")
+        print(f"\n TARGET ACHIEVED: ROC-AUC = {best:.4f} >= 0.85 ")
     else:
-        print(f"\n📊 Current best ROC-AUC = {best:.4f} (target: 0.85)")
+        print(f"\n Current best ROC-AUC = {best:.4f} (target: 0.85)")

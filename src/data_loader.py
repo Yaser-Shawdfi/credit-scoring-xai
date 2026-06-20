@@ -192,18 +192,18 @@ def summary_report(df: pd.DataFrame) -> dict:
 def load_and_prepare(save: bool = True) -> pd.DataFrame:
     """Full pipeline: load → clean → engineer features."""
     df = load_raw_data()
-    print(f"✅ Loaded {len(df):,} raw samples, {len(df.columns)} columns")
+    print(f" Loaded {len(df):,} raw samples, {len(df.columns)} columns")
 
     df = clean_data(df)
-    print(f"✅ Cleaned: {len(df):,} samples")
+    print(f" Cleaned: {len(df):,} samples")
 
     df = engineer_features(df)
-    print(f"✅ Feature engineering: {len(df.columns)} total columns")
+    print(f" Feature engineering: {len(df.columns)} total columns")
 
     if save:
         PROCESSED_DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
         df.to_csv(PROCESSED_DATA_FILE, index=False)
-        print(f"✅ Saved to {PROCESSED_DATA_FILE}")
+        print(f" Saved to {PROCESSED_DATA_FILE}")
 
     return df
 

@@ -29,7 +29,7 @@ from explainer import get_shap_explainer, compute_shap_values, global_feature_im
 
 
 # ─── Page Config ─────────────────────────────────────────────────────────────
-st.set_page_config(page_title="Credit Scoring XAI", page_icon="🏦", layout="wide")
+st.set_page_config(page_title="Credit Scoring XAI", page_icon="", layout="wide")
 
 
 # ─── Cache data & model ──────────────────────────────────────────────────────
@@ -54,15 +54,15 @@ with st.spinner("Loading data and training models (this takes a few minutes)..."
 
 
 # ─── Sidebar ─────────────────────────────────────────────────────────────────
-st.sidebar.title("🏦 Credit Scoring XAI")
+st.sidebar.title(" Credit Scoring XAI")
 st.sidebar.markdown("---")
 page = st.sidebar.radio("Navigate", [
-    "📊 Dashboard",
-    "🔮 Predict & Explain",
-    "📈 Model Comparison",
-    "🔍 Global Explanations",
-    "⚖️ Fairness Audit",
-    "📋 Data Overview",
+    " Dashboard",
+    " Predict & Explain",
+    " Model Comparison",
+    " Global Explanations",
+    " Fairness Audit",
+    " Data Overview",
 ])
 st.sidebar.markdown("---")
 st.sidebar.markdown("**Final Year Project**")
@@ -91,8 +91,8 @@ def risk_gauge(probability):
 
 
 # ─── Dashboard ───────────────────────────────────────────────────────────────
-if page == "📊 Dashboard":
-    st.title("📊 Credit Scoring Dashboard")
+if page == " Dashboard":
+    st.title(" Credit Scoring Dashboard")
     st.markdown("AI-powered loan default prediction with explainable decisions — **215K applicants**.")
 
     info = summary_report(df)
@@ -104,7 +104,7 @@ if page == "📊 Dashboard":
     col4.metric("Best Model", best_model_name.replace("_", " ").title())
 
     best_roc = results.iloc[0]["roc_auc"]
-    st.metric("🏆 Best ROC-AUC", f"{best_roc:.4f}")
+    st.metric(" Best ROC-AUC", f"{best_roc:.4f}")
 
     st.markdown("---")
     col_l, col_r = st.columns(2)
@@ -134,8 +134,8 @@ if page == "📊 Dashboard":
 
 
 # ─── Predict & Explain ───────────────────────────────────────────────────────
-elif page == "🔮 Predict & Explain":
-    st.title("🔮 Predict & Explain")
+elif page == " Predict & Explain":
+    st.title(" Predict & Explain")
     st.markdown("Enter applicant details → get instant credit decision **with SHAP explanation**.")
 
     # Load a sample row for defaults
@@ -169,7 +169,7 @@ elif page == "🔮 Predict & Explain":
 
     st.markdown("---")
 
-    if st.button("🚀 Evaluate Application", type="primary"):
+    if st.button(" Evaluate Application", type="primary"):
         with st.spinner("Computing prediction and explanation..."):
             # Build full input row with all features (fill missing with median/mode)
             full_input = {}
@@ -203,10 +203,10 @@ elif page == "🔮 Predict & Explain":
 
             with col_res:
                 if prediction == 0:
-                    st.success("✅ APPROVED — Low Default Risk")
+                    st.success(" APPROVED — Low Default Risk")
                     st.markdown(f"**Default probability: {probability:.2%}**")
                 else:
-                    st.error("❌ REJECTED — High Default Risk")
+                    st.error(" REJECTED — High Default Risk")
                     st.markdown(f"**Default probability: {probability:.2%}**")
 
             with col_gauge:
@@ -215,7 +215,7 @@ elif page == "🔮 Predict & Explain":
             st.markdown("---")
 
             # SHAP Explanation (using best single model for speed)
-            st.subheader("🔍 SHAP Explanation — Why This Decision?")
+            st.subheader(" SHAP Explanation — Why This Decision?")
             st.markdown("Each feature **pushes** the prediction from the base value to the final risk score.")
 
             try:
@@ -239,7 +239,7 @@ elif page == "🔮 Predict & Explain":
                 plt.close()
 
                 # Feature contribution table
-                st.subheader("📋 Feature Contribution Breakdown")
+                st.subheader(" Feature Contribution Breakdown")
                 contributions = pd.DataFrame({
                     "Feature": feature_names,
                     "SHAP Value": sv,
@@ -257,8 +257,8 @@ elif page == "🔮 Predict & Explain":
 
 
 # ─── Model Comparison ────────────────────────────────────────────────────────
-elif page == "📈 Model Comparison":
-    st.title("📈 Model Comparison")
+elif page == " Model Comparison":
+    st.title(" Model Comparison")
     st.markdown("Performance comparison across all trained models and ensembles.")
 
     st.subheader("Performance Metrics")
@@ -284,8 +284,8 @@ elif page == "📈 Model Comparison":
 
 
 # ─── Global Explanations ─────────────────────────────────────────────────────
-elif page == "🔍 Global Explanations":
-    st.title("🔍 Global Explanations")
+elif page == " Global Explanations":
+    st.title(" Global Explanations")
     st.markdown("Which features matter most across **all** predictions?")
 
     with st.spinner("Computing SHAP values (this may take a moment)..."):
@@ -316,8 +316,8 @@ elif page == "🔍 Global Explanations":
 
 
 # ─── Fairness Audit ──────────────────────────────────────────────────────────
-elif page == "⚖️ Fairness Audit":
-    st.title("⚖️ Fairness Audit")
+elif page == " Fairness Audit":
+    st.title(" Fairness Audit")
     st.markdown("Detecting bias in model predictions across protected demographic groups.")
     st.markdown("""
     **Metrics:**
@@ -351,8 +351,8 @@ elif page == "⚖️ Fairness Audit":
 
 
 # ─── Data Overview ───────────────────────────────────────────────────────────
-elif page == "📋 Data Overview":
-    st.title("📋 Data Overview")
+elif page == " Data Overview":
+    st.title(" Data Overview")
     st.markdown("Explore the Home Credit Default Risk dataset (215K applicants).")
 
     st.subheader("Raw Data Sample")

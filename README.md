@@ -1,8 +1,8 @@
-# 🏦 Credit Scoring with Explainable AI (XAI)
+#  Credit Scoring with Explainable AI (XAI)
 
 A final-year university project that predicts loan default risk using machine learning **and** explains every prediction with SHAP & LIME — so loan officers and applicants can understand *why* a decision was made.
 
-## 📊 Project Overview
+##  Project Overview
 
 | Metric | Value |
 |--------|-------|
@@ -14,7 +14,7 @@ A final-year university project that predicts loan default risk using machine le
 | ROC-AUC | ~0.76 |
 | Explainability | SHAP (global + local) + LIME |
 
-## 🎯 Key Features
+##  Key Features
 
 - **3 ML Models Compared**: XGBoost, LightGBM, CatBoost
 - **Stacked Ensemble**: OOF predictions with logistic regression meta-learner
@@ -23,7 +23,7 @@ A final-year university project that predicts loan default risk using machine le
 - **Interactive Dashboard**: 6-page Streamlit web app for loan officers
 - **Feature Engineering**: 22 new features including EXT_SOURCE interactions, financial ratios, credit history aggregates
 
-## 🏗️ Tech Stack
+##  Tech Stack
 
 | Component | Technology |
 |-----------|-----------|
@@ -35,7 +35,7 @@ A final-year university project that predicts loan default risk using machine le
 | Web App | Streamlit |
 | Target Encoding | Custom smoothed target encoder |
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 credit-scoring-xai/
@@ -61,7 +61,7 @@ credit-scoring-xai/
 └── tests/                   # Unit tests
 ```
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### 1. Install Dependencies
 ```bash
@@ -95,16 +95,16 @@ streamlit run app/app.py --server.port 8501
 ```
 Then open `http://localhost:8501` in your browser.
 
-## 🖥️ Streamlit Dashboard Pages
+##  Streamlit Dashboard Pages
 
-1. **📊 Dashboard** — Key metrics, target distribution, model performance charts
-2. **🔮 Predict & Explain** — Enter applicant details → get prediction + SHAP waterfall + feature contributions
-3. **📈 Model Comparison** — Side-by-side ROC-AUC, F1, precision, recall comparison
-4. **🔍 Global Explanations** — SHAP feature importance across all predictions
-5. **⚖️ Fairness Audit** — Bias detection across gender and age groups
-6. **📋 Data Overview** — Explore the dataset, distributions, correlations
+1. ** Dashboard** — Key metrics, target distribution, model performance charts
+2. ** Predict & Explain** — Enter applicant details → get prediction + SHAP waterfall + feature contributions
+3. ** Model Comparison** — Side-by-side ROC-AUC, F1, precision, recall comparison
+4. ** Global Explanations** — SHAP feature importance across all predictions
+5. ** Fairness Audit** — Bias detection across gender and age groups
+6. ** Data Overview** — Explore the dataset, distributions, correlations
 
-## 🔍 Explainability
+##  Explainability
 
 ### Global Explanations (SHAP)
 - Feature importance bar chart (mean |SHAP value|)
@@ -122,7 +122,7 @@ Then open `http://localhost:8501` in your browser.
 4. `DAYS_AGE` — Applicant age
 5. `CREDIT_INCOME_RATIO` — Loan amount vs. income
 
-## ⚖️ Fairness Audit
+##  Fairness Audit
 
 | Metric | Description | Fair Threshold |
 |--------|-------------|----------------|
@@ -132,7 +132,7 @@ Then open `http://localhost:8501` in your browser.
 
 Protected groups analyzed: **Gender** (M/F) and **Age** (grouped: <25, 25-35, 35-45, 45-55, 55+)
 
-## 📈 Model Results
+##  Model Results
 
 | Model | ROC-AUC | Avg Precision | F1 | Accuracy |
 |-------|---------|---------------|-----|----------|
@@ -143,7 +143,7 @@ Protected groups analyzed: **Gender** (M/F) and **Age** (grouped: <25, 25-35, 35
 
 > **Note:** The main table alone caps at ~0.76 ROC-AUC. Reaching 0.85+ requires merging supplementary tables (bureau.csv, previous_application.csv) from the Home Credit competition.
 
-## 📝 Academic Context
+##  Academic Context
 
 This project was built as a final-year university project in AI + Finance. It demonstrates:
 - End-to-end ML pipeline (data → features → models → evaluation → deployment)
@@ -151,11 +151,11 @@ This project was built as a final-year university project in AI + Finance. It de
 - Fairness and bias auditing — increasingly required by regulations (EU AI Act)
 - Interactive web deployment (Streamlit)
 
-## 📄 License
+##  License
 
 MIT — see LICENSE file for details.
 
-## 🤝 Acknowledgments
+##  Acknowledgments
 
 - Dataset: [Home Credit Default Risk](https://www.kaggle.com/c/home-credit-default-risk) by Home Credit Group
 - SHAP: [ Lundberg & Lee (2017)](https://github.com/shap/shap)

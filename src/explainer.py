@@ -55,7 +55,7 @@ def global_feature_importance(model, X_train, X_sample, feature_names,
         plt.tight_layout()
         plt.savefig(REPORTS_DIR / "shap_global_importance.png", dpi=150, bbox_inches="tight")
         plt.close()
-        print(f"✅ Saved global SHAP plot")
+        print(f" Saved global SHAP plot")
 
     return importance_df
 

@@ -62,12 +62,12 @@ def preprocess_data(df: pd.DataFrame, save: bool = True):
     if save:
         MODELS_DIR.mkdir(parents=True, exist_ok=True)
         joblib.dump(preprocessor, MODELS_DIR / "preprocessor.joblib")
-        print(f"✅ Saved preprocessor to {MODELS_DIR / 'preprocessor.joblib'}")
+        print(f" Saved preprocessor to {MODELS_DIR / 'preprocessor.joblib'}")
 
-    print(f"✅ Train shape: {X_train_processed.shape}")
-    print(f"✅ Test shape: {X_test_processed.shape}")
-    print(f"✅ Train default rate: {y_train.mean():.2%}")
-    print(f"✅ Test default rate: {y_test.mean():.2%}")
+    print(f" Train shape: {X_train_processed.shape}")
+    print(f" Test shape: {X_test_processed.shape}")
+    print(f" Train default rate: {y_train.mean():.2%}")
+    print(f" Test default rate: {y_test.mean():.2%}")
 
     return (
         X_train_processed, X_test_processed, y_train, y_test,
